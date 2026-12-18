@@ -28,29 +28,9 @@ jobs:
       - name: Install the lock bootstrap tool
         shell: bash -el {0}
         run: conda install --name lock-bootstrap --yes conda-forge::conda-lock=4.0.3
-      - name: Create a read-only Chromata token
-        id: app-token
-        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
-        with:
-          client-id: ${{ secrets.TOOL_SOURCE_READER_CLIENT_ID }}
-          private-key: ${{ secrets.TOOL_SOURCE_READER_PRIVATE_KEY }}
-          owner: esther-poniatowski
-          repositories: chromata
-          permission-contents: read
       - name: Install the locked palette tool
         shell: bash -el {0}
-        env:
-          APP_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: |
-          set -euo pipefail
-          credential_key="url.https://x-access-token:${APP_TOKEN}@github.com/.insteadOf"
-          cleanup() {
-            git config --global --unset-all "$credential_key" || true
-          }
-          trap cleanup EXIT
-          git config --global "$credential_key" https://github.com/
-          conda run -n lock-bootstrap conda-lock install \
-            --name diakosmos-tools conda-lock.yml
+        run: conda run -n lock-bootstrap conda-lock install --name diakosmos-tools conda-lock.yml
       - name: Reject stale palette layers
         shell: bash -el {0}
         run: conda run -n diakosmos-tools scripts/build-palettes.sh check
