@@ -13,6 +13,7 @@ Each module supplies one visual concern.
 | `diakosmos-type` | write semantic text labels inside mathematics |
 | `diakosmos-cards` | build the house-style card grammar |
 | `diakosmos-panels` | build lettered figure panels whose colours and fonts the consumer binds |
+| `diakosmos-document` | set the title block, headings, running heads, summary box and run-in labels of a text document |
 | `diakosmos-tikz` | draw namespaced shadows, flow arrows, tapered arrows, page canvases and three-dimensional axes |
 
 Consumers define project palettes, point sizes and preambles. Consumers also own icons and logos.
@@ -32,7 +33,7 @@ Ktisma invokes the same command for an exact dependency commit. Each TeX source 
 \usepackage{diakosmos-tikz}
 ```
 
-The font, type and card modules require LuaLaTeX or XeLaTeX. The color, TikZ and panel modules also support pdfLaTeX.
+The font, type and card modules require LuaLaTeX or XeLaTeX. The color, TikZ, panel and document modules also support pdfLaTeX.
 
 ## Verification
 

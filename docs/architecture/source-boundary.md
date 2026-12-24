@@ -9,12 +9,14 @@ This note assigns reusable visual policy to Diakosmos. Consumers define each res
 | semantic text inside mathematics | `diakosmos-type.sty` |
 | card grammar | `diakosmos-cards.sty` for posters; `diakosmos-panels.sty` for figure panels |
 | generic TikZ primitives | `diakosmos-tikz.sty` |
+| grammar of a text document: title block, headings, running heads, summary box, run-in labels, status tags, draft notes, lists, captions and links | `diakosmos-document.sty` |
 | authoritative palette specifications | `resources/` |
 
 Consumers retain:
 
 - palettes that assign roles to research concepts;
 - figure grammar defined by a project;
+- the page geometry, leading, point sizes and font of each document, and the vocabulary of its status tags;
 - preambles, logos and icons;
 - retained external images.
 

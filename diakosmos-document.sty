@@ -1,0 +1,129 @@
+% Grammar of a text document: title block, headings, running heads, summary box, run-in labels,
+% status tags, draft notes, lists, captions and links. Page geometry, leading, point sizes and the
+% choice of a font stay with the consumer, which loads this module after setting them.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{diakosmos-document}[2026/12/24 v0.1.0 Diakosmos document grammar]
+
+\RequirePackage{diakosmos-colors}
+\RequirePackage{setspace}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\RequirePackage{enumitem}
+\RequirePackage{caption}
+\RequirePackage{lastpage}
+
+% ---- Hooks ---------------------------------------------------------------------------------------
+% Each colour is a hook bound to a house role: a consumer rebinds it with \colorlet after loading
+% this module. The wash has no house role, so it binds to a hue.
+\colorlet{diakosmos-document-accent}{diakosmos-chrome-core}   % headings, labels, rules and links
+\colorlet{diakosmos-document-ink}{diakosmos-text-primary}     % running text
+\colorlet{diakosmos-document-muted}{diakosmos-text-tertiary}  % running heads, affiliation, captions
+\colorlet{diakosmos-document-rule}{diakosmos-border-subtle}   % rule under the running heads
+\colorlet{diakosmos-document-wash}{diakosmos-hue-seafoam}     % ground of the summary box
+\colorlet{diakosmos-document-draft}{diakosmos-chrome-alternate} % draft notes, absent from a final copy
+% The font hook selects a family without a point size: a consumer redefines it with its own face.
+\newcommand{\diakosmosDocumentFont}{\sffamily}
+\color{diakosmos-document-ink}
+
+% ---- Headings ------------------------------------------------------------------------------------
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\titleformat{\section}
+  {\diakosmosDocumentFont\large\bfseries\color{diakosmos-document-ink}}
+  {\color{diakosmos-document-accent}\thesection}{0.7em}{}
+\titleformat{\subsection}
+  {\diakosmosDocumentFont\normalsize\bfseries\color{diakosmos-document-accent}}
+  {\thesubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{1.1\baselineskip}{0.35\baselineskip}
+\titlespacing*{\subsection}{0pt}{0.8\baselineskip}{0.2\baselineskip}
+
+% ---- Running heads -------------------------------------------------------------------------------
+% \diakosmosRunningHeads{<left>}{<right>} defines the page style diakosmos and selects it. The
+% footer prints the page number out of the page count.
+\NewDocumentCommand{\diakosmosRunningHeads}{m m}{%
+  \fancypagestyle{diakosmos}{%
+    \fancyhf{}%
+    \fancyhead[L]{\diakosmosDocumentFont\footnotesize\color{diakosmos-document-muted}#1}%
+    \fancyhead[R]{\diakosmosDocumentFont\footnotesize\color{diakosmos-document-muted}#2}%
+    \fancyfoot[C]{\diakosmosDocumentFont\footnotesize\color{diakosmos-document-muted}%
+      \thepage\ /\ \pageref*{LastPage}}%
+    \renewcommand{\headrulewidth}{0.4pt}%
+    \renewcommand{\headrule}{{\color{diakosmos-document-rule}\hrule height\headrulewidth}}%
+    \renewcommand{\footrulewidth}{0pt}}%
+  \pagestyle{diakosmos}}
+
+% ---- Title block ---------------------------------------------------------------------------------
+% \diakosmosTitleBlock{<kicker>}{<title>}{<author line>}{<affiliation line>} prints the kicker in
+% capitals, the title, the two lines below it and a closing rule, on a page without running heads.
+\NewDocumentCommand{\diakosmosTitleBlock}{m m m m}{%
+  \thispagestyle{empty}%
+  \begingroup\raggedright
+  {\diakosmosDocumentFont\footnotesize\bfseries\color{diakosmos-document-accent}\MakeUppercase{#1}\par}%
+  \vspace{0.45\baselineskip}%
+  {\diakosmosDocumentFont\LARGE\bfseries\color{diakosmos-document-ink}\setstretch{1.0}#2\par}%
+  \vspace{0.6\baselineskip}%
+  {\diakosmosDocumentFont\normalsize\color{diakosmos-document-ink}#3\par}%
+  {\diakosmosDocumentFont\small\color{diakosmos-document-muted}#4\par}%
+  \vspace{0.5\baselineskip}%
+  {\color{diakosmos-document-accent}\rule{\linewidth}{0.8pt}\par}%
+  \endgroup
+  \vspace{0.4\baselineskip}}
+
+% ---- Summary box ---------------------------------------------------------------------------------
+% diakosmossummary[<title>] sets its content on the wash, behind an accent rule on the left; the
+% title defaults to Summary. The box breaks across pages.
+\newtcolorbox{diakosmossummary}[1][Summary]{%
+  enhanced, breakable, colback=diakosmos-document-wash, colframe=diakosmos-document-wash,
+  borderline west={1.6pt}{0pt}{diakosmos-document-accent}, arc=0pt, outer arc=0pt,
+  left=9pt, right=9pt, top=5pt, bottom=5pt, boxsep=0pt,
+  before skip=2pt, after skip=8pt,
+  fontupper=\small\setstretch{1.05}, parbox=false, before upper={\setlength{\parskip}{3pt}},
+  title={#1}, attach title to upper={\par\vspace{2pt}},
+  coltitle=diakosmos-document-accent, fonttitle=\diakosmosDocumentFont\small\bfseries}
+
+% ---- Run-in labels and status tags -----------------------------------------------------------------
+% \diakosmosLead[<status>]{<label>} opens a paragraph with a run-in label, followed by an optional
+% status tag. The consumer fixes the vocabulary of the statuses.
+\NewDocumentCommand{\diakosmosStatusTag}{m}{%
+  \tcbox[on line, boxsep=0pt, left=2.6pt, right=2.6pt, top=1.1pt, bottom=0.9pt,
+    colback=diakosmos-document-accent!7, colframe=diakosmos-document-accent!35, boxrule=0.35pt,
+    arc=1.8pt]%
+    {\diakosmosDocumentFont\scriptsize\color{diakosmos-document-accent}#1}}
+\NewDocumentCommand{\diakosmosLead}{o m}{%
+  \par{\diakosmosDocumentFont\bfseries\color{diakosmos-document-accent}#2.}%
+  \IfValueT{#1}{\enspace\diakosmosStatusTag{#1}}%
+  \enspace\ignorespaces}
+
+% ---- Draft notes ---------------------------------------------------------------------------------
+% \diakosmosDraftNote{<text>} prints an open marker of a draft, \diakosmosDraftGap a missing word,
+% and \diakosmosDraftField{<text>} a field still to confirm. \diakosmosdraftfalse removes the first
+% two and prints the third as plain text, for the final copy.
+\newif\ifdiakosmosdraft\diakosmosdrafttrue
+\NewDocumentCommand{\diakosmosDraftNote}{m}{\ifdiakosmosdraft{\diakosmosDocumentFont\footnotesize
+  \color{diakosmos-document-draft}[\textbf{TODO:} #1]}\fi}
+\NewDocumentCommand{\diakosmosDraftGap}{}{\ifdiakosmosdraft{\diakosmosDocumentFont\footnotesize
+  \color{diakosmos-document-draft}[\,?\,]}\fi}
+\NewDocumentCommand{\diakosmosDraftField}{m}{\ifdiakosmosdraft{\color{diakosmos-document-draft}[#1]}%
+  \else#1\fi}
+
+% ---- Lists ---------------------------------------------------------------------------------------
+\setlist{topsep=1pt, itemsep=1pt, parsep=0pt, partopsep=0pt}
+\setlist[itemize]{leftmargin=1.3em, label={\color{diakosmos-document-accent}\small\textbullet}}
+\setlist[enumerate]{leftmargin=1.6em,
+  label={\diakosmosDocumentFont\small\bfseries\color{diakosmos-document-accent}\arabic*.}}
+
+% ---- Captions ------------------------------------------------------------------------------------
+\captionsetup{font={small,sf}, labelfont={bf,color=diakosmos-document-accent}, labelsep=period,
+  justification=justified, singlelinecheck=false, skip=4pt}
+
+% ---- Links ---------------------------------------------------------------------------------------
+% A document that loads hyperref, before or after this module, prints its links in the accent.
+\newcommand{\diakosmos@documentlinks}{\hypersetup{colorlinks=true,
+  linkcolor=diakosmos-document-accent, citecolor=diakosmos-document-accent,
+  urlcolor=diakosmos-document-accent}}
+\@ifpackageloaded{hyperref}{\diakosmos@documentlinks}%
+  {\AddToHook{package/hyperref/after}{\diakosmos@documentlinks}}
+
+\endinput

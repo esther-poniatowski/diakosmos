@@ -1,0 +1,37 @@
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{diakosmos-document}
+\diakosmosRunningHeads{Document grammar}{Diakosmos}
+\begin{document}
+\diakosmosTitleBlock{Fixture}{Document grammar}{Author line}{Affiliation line}
+\begin{diakosmossummary}
+A summary box with its default title.
+\end{diakosmossummary}
+\begin{diakosmossummary}[Overview]
+A summary box with a title of its own.
+\end{diakosmossummary}
+\section{Labels}
+\diakosmosLead{Run-in label} A paragraph opened by a label.
+\diakosmosLead[status]{Labelled with a status} A paragraph whose label carries a tag.
+\subsection{Lists}
+\begin{itemize}
+\item an item
+\end{itemize}
+\begin{enumerate}
+\item a numbered item
+\end{enumerate}
+\section{Draft notes}
+Draft note \diakosmosDraftNote{open question}, gap \diakosmosDraftGap{} and field
+\diakosmosDraftField{value}. See \hyperref[sec:final]{the final copy}.
+\diakosmosdraftfalse
+\section{Final copy}\label{sec:final}
+Draft note \diakosmosDraftNote{absent}, gap \diakosmosDraftGap{} and field
+\diakosmosDraftField{value}.
+\begin{figure}[h]
+\centering\rule{2cm}{1cm}
+\caption{A caption.}
+\end{figure}
+\newpage
+A second page, with its running heads.
+\end{document}
