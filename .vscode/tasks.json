@@ -1,0 +1,22 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Diakosmos: Check package",
+      "type": "shell",
+      "command": "scripts/check-package.sh",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Diakosmos: Check all",
+      "type": "shell",
+      "command": "scripts/check.sh",
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}

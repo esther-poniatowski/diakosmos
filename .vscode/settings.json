@@ -1,0 +1,23 @@
+{
+  "editor.lineNumbers": "on",
+  "editor.rulers": [100],
+  "editor.wordWrap": "off",
+  "files.exclude": {
+    "**/.DS_Store": true,
+    ".build": true,
+    "build": true
+  },
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "latex-workshop.latex.autoBuild.run": "never",
+  "latex-workshop.view.pdf.viewer": "tab",
+  "rewrap.autoWrap.enabled": true,
+  "rewrap.wholeComment": false,
+  "rewrap.wrappingColumn": 100,
+  "search.exclude": {
+    "**/.git": true,
+    ".build": true,
+    "build": true
+  }
+}
